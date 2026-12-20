@@ -1197,4 +1197,8 @@ html[data-theme="dark"] .stars-bg {
     display: block;
     margin-left: auto;
   }
+
+  .hire-btn {
+    display: none;
+  }
 }
