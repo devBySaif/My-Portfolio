@@ -471,6 +471,27 @@ main {
   gap: 12px;
 }
 
+.menu-toggle {
+  display: none;
+  width: 42px;
+  height: 38px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  margin: 4px auto;
+  border-radius: 2px;
+  background: var(--text);
+  transition: transform .2s ease, opacity .2s ease;
+}
+
 .hire-btn {
   font-family: 'JetBrains Mono', monospace;
   font-size: 13px;
@@ -1115,16 +1136,11 @@ html[data-theme="dark"] .stars-bg {
 
 @media(max-width:980px) {
   .wrap {
-    /* A sticky grid item is restricted to its own grid row once the layout
-       becomes single-column. Use normal block flow so the intro card can
-       remain sticky while the main content scrolls. */
     display: block;
   }
 
   .sidebar {
-    position: sticky;
-    top: 16px;
-    z-index: 20;
+    position: static;
     margin-bottom: 24px;
   }
 
@@ -1146,5 +1162,39 @@ html[data-theme="dark"] .stars-bg {
 
   .nav-links {
     display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+  }
+
+  .nav-links.menu-open {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 12px 14px;
+    border-radius: 8px;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    background: var(--surface-2);
+  }
+
+  .nav-links a.active::after {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: block;
+    margin-left: auto;
   }
 }

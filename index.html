@@ -117,7 +117,7 @@
     <main>
       <nav class="navbar">
         <div class="logo"></div>
-        <div class="nav-links">
+        <div class="nav-links" id="primaryNavigation">
           <a href="#home" data-view="home" class="active">Home</a>
           <a href="#skills" data-view="skills">Skills</a>
           <a href="#projects" data-view="projects">Projects</a>
@@ -126,6 +126,9 @@
           <a href="#certificates">Certificates</a>
           <a href="#publications">Publications</a>
         </div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNavigation">
+          <span></span><span></span><span></span>
+        </button>
         <div class="nav-right">
           <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode"
             title="Toggle dark / light mode">
@@ -627,6 +630,25 @@
       education: document.getElementById('view-education')
     };
     const navLinks = document.querySelectorAll('.nav-links a[data-view]');
+    const menuToggle = document.getElementById('menuToggle');
+    const navigation = document.querySelector('.nav-links');
+
+    function closeMenu() {
+      navigation.classList.remove('menu-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation menu');
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const willOpen = !navigation.classList.contains('menu-open');
+      navigation.classList.toggle('menu-open', willOpen);
+      menuToggle.setAttribute('aria-expanded', String(willOpen));
+      menuToggle.setAttribute('aria-label', willOpen ? 'Close navigation menu' : 'Open navigation menu');
+    });
+
+    navigation.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
 
     function switchView(target) {
       const isAbout = target === 'about';
@@ -655,6 +677,11 @@
       const target = trigger.getAttribute('data-view');
       history.replaceState(null, '', '#' + target);
       switchView(target);
+      closeMenu();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
     });
 
     const initialHash = window.location.hash.replace('#', '');
