@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activities &amp; Achievements — Md. Saif Zaman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="stars-bg" aria-hidden="true">
+    <div class="layer layer-1"></div>
+    <div class="layer layer-2"></div>
+  </div>
+  <div class="wrap">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="avatar-wrap">
+        <div class="avatar">
+          <div class="avatar-inner">
+            <img src="./public/saif.jpg" alt="Md. Saif Zaman" class="avatar-img">
+          </div>
+        </div>
+        <div class="status-pill"><span class="status-dot"></span>available</div>
+      </div>
+      <div class="name-block">
+        <h1 class="display">MD Saif Zaman</h1>
+        <div class="role-line">full_stack_dev()<span class="cursor"></span></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="contact-list">
+        <div class="contact-row"><span class="icon-chip"><i class="fa-solid fa-envelope"></i></span> saifjaman0177@gmail.com</div>
+        <div class="contact-row"><span class="icon-chip"><i class="fa-solid fa-phone"></i></span> +880 1748-802545</div>
+        <div class="contact-row"><span class="icon-chip"><i class="fa-solid fa-location-dot"></i></span> Dhaka, Bangladesh</div>
+        <div class="contact-row"><span class="icon-chip"><i class="fa-solid fa-check"></i></span> Available for opportunities</div>
+      </div>
+
+      <a href="./public/cv/Saif_Zaman_Resume.pdf" download="Saif_Zaman_Resume.pdf" class="cv-btn"><i class="fa-solid fa-download"></i> Download CV</a>
+    </aside>
+
+    <!-- MAIN -->
+    <main>
+      <nav class="navbar">
+        <div class="logo">S<span>.</span>Z</div>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="index.html#about">About</a>
+          <a href="skills.html">Skills</a>
+          <a href="projects.html">Projects</a>
+          <a href="activities.html" class="active">Activities</a>
+          <a href="education.html">Education</a>
+        </div>
+        <div class="nav-right">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode"
+            title="Toggle dark / light mode">
+            <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round"></svg>
+          </button>
+          <a href="mailto:saifjaman0177@gmail.com" class="hire-btn">Hire Me →</a>
+        </div>
+      </nav>
+
+      <!-- ALL ACTIVITIES & ACHIEVEMENTS -->
+      <section class="panel" id="activities">
+        <div class="panel-head">
+          <div>
+            <h2 style="margin-bottom:0;">Activities &amp; Achievements</h2>
+          </div>
+          <a href="index.html" class="view-all">← back home</a>
+        </div>
+        <div class="timeline-list">
+          <div class="timeline-item">
+            <h4>Software Project Showcasing — SMUCT CSE Fest V3.0</h4>
+            <div class="co">Showcased ThesisConnect</div>
+            <div class="yr">2026</div>
+            <p class="timeline-desc">Showcased ThesisConnect, a thesis collaboration platform built with Next.js, NestJS and PostgreSQL.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>Micro-Ops Hackathon — CUET CSE Fest (Top 10)</h4>
+            <div class="co">CUET CSE Fest</div>
+            <div class="yr">2025</div>
+            <p class="timeline-desc">Dockerized a microservices application, set up its CI/CD pipeline and deployed it as part of a team.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>AI-Driven Full Stack Web Engineering</h4>
+            <div class="co">Programming Hero</div>
+            <div class="yr">2026</div>
+            <p class="timeline-desc">Completed full-stack training in React, Next.js, Tailwind CSS, Node.js, Express.js and MongoDB.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>Volunteer — Bangladesh ICT and Innovation Awards 2026 (BIIN)</h4>
+            <div class="co">BIIN</div>
+            <div class="yr">2026</div>
+          </div>
+          <div class="timeline-item">
+            <h4>Cisco Networking Academy — IT Essentials Certification</h4>
+            <div class="co">Cisco Networking Academy</div>
+            <div class="yr">Certified</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const ICONS = {
+      dark: '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>',
+      light: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>'
+    };
+
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const icon = document.getElementById('themeIcon');
+
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      icon.innerHTML = theme === 'dark' ? ICONS.light : ICONS.dark;
+      toggleBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+
+    const savedTheme = localStorage.getItem('theme') || root.getAttribute('data-theme') || 'dark';
+    applyTheme(savedTheme);
+
+    toggleBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+  </script>
+</body>
+
+</html>
